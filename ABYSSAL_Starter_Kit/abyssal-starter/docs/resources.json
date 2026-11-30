@@ -1,0 +1,50 @@
+{
+  "three_version": "0.160.1",
+  "files": [
+    {
+      "path": "dist/assets/manta.glb",
+      "size": 266424,
+      "sha256": "074880e7087e1847b82f1f5c0ab4f9e18178762fa7e9af4dfbd798bf0261af6e"
+    },
+    {
+      "path": "dist/assets/porte.glb",
+      "size": 335944,
+      "sha256": "5c422eb67c68bcf3dec54ddac68802e25201c3c6791e966955ddb565e3455540"
+    },
+    {
+      "path": "dist/assets/hero.webp",
+      "size": 378266,
+      "sha256": "1ec696dff2f0253f76a56597da022b015ee7e07d790d9292d56cc6aae1cfaba8"
+    },
+    {
+      "path": "dist/vendor/three.module.js",
+      "size": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+    },
+    {
+      "path": "dist/vendor/GLTFLoader.js",
+      "size": 108527,
+      "sha256": "1f9b02acfbf219a6ebb77f09e355500449a3ba9e6a77d87e0de72c0b9315ea4e"
+    },
+    {
+      "path": "dist/vendor/BufferGeometryUtils.js",
+      "size": 31918,
+      "sha256": "3a6701d824adfe05dc28c09b6c1d64aeab9a183bc3b944d85f15f596e5c6c2b3"
+    },
+    {
+      "path": "dist/vendor/LICENSE",
+      "size": 1081,
+      "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    {
+      "path": "blender/Abyssal.blend",
+      "size": 1344188,
+      "sha256": "db54d44227c7354ef71e22f3a3823b54ac748e7cc21f37929e50c70abcef2216"
+    },
+    {
+      "path": "blender/build.py",
+      "size": 9907,
+      "sha256": "44f33f111504a466874f161f514d6177f1642a32ba04924d811030fd8253214c"
+    }
+  ]
+}

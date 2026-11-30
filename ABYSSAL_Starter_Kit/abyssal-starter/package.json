@@ -1,0 +1,14 @@
+{
+  "name": "abyssal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "check:assets": "node tools/check_assets.mjs",
+    "check": "node tools/check_syntax.mjs",
+    "test": "node --test tests/mission.test.mjs"
+  }
+}

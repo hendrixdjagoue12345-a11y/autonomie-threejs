@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#061414" />
+    <meta
+      name="description"
+      content="Pilotez le MANTA dans une cité engloutie. Trois secteurs, trois fragments et une seule remontée."
+    />
+    <title>ABYSSAL — La Faille de Verre</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-screen="home">
+    <div id="view" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="top">
+      <button class="brand" id="home" aria-label="Accueil ABYSSAL">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M3 13 20 31 37 13 20 19Z M12 8 20 3 28 8 20 13Z" />
+        </svg>
+        <span>ABYSSAL<small>EXPÉDITION HADAL</small></span>
+      </button>
+      <div class="top-actions">
+        <span class="online"><i></i> LIAISON MANTA</span>
+        <button
+          class="utility"
+          id="sound"
+          aria-pressed="false"
+          aria-label="Activer le son"
+        >
+          ♪ <span>SON</span>
+        </button>
+        <button class="utility" id="pause" hidden>
+          &#8545; <span>PAUSE</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="home" id="welcome" aria-labelledby="title">
+        <p class="eyebrow">
+          <span>◈</span> DOSSIER D’EXPÉDITION <b>07–B</b>
+        </p>
+        <h1 id="title">La faille<br /><em>de verre.</em></h1>
+        <p class="lead">
+          Sous huit mille mètres d’eau, une cité émet encore. Pilote le
+          MANTA, récupère ses trois fragments de mémoire et remonte avant
+          que la faille ne se referme.
+        </p>
+        <div class="actions">
+          <button class="primary" id="launch">
+            COMMENCER LA PLONGÉE <b>↘</b>
+          </button>
+          <button class="secondary" id="help">Briefing <b>&#65291;</b></button>
+        </div>
+        <p class="best" id="best"></p>
+      </section>
+      <aside class="route" id="route" aria-label="Itinéraire de la mission">
+        <div class="route-head">
+          <span>CARTE DE PLONGÉE</span><strong>−8 420 M</strong>
+        </div>
+        <ol>
+          <li>
+            <b>01</b
+            ><span
+              >Les Jardins noirs<small>Approche du sanctuaire</small></span
+            >
+          </li>
+          <li>
+            <b>02</b
+            ><span>La Cathédrale<small>Traversée des arches</small></span>
+          </li>
+          <li>
+            <b>03</b
+            ><span
+              >La Faille de verre<small
+                >Récupération et extraction</small
+              ></span
+            >
+          </li>
+        </ol>
+      </aside>
+
+      <section
+        class="hud"
+        id="hud"
+        aria-label="Instruments de pilotage"
+        hidden
+      >
+        <div class="instruments">
+          <div class="stage">
+            <p id="sector">SECTEUR 01 / 03</p>
+            <h2 id="stage-name"></h2>
+            <span id="stage-note"></span>
+          </div>
+          <div class="readouts">
+            <div>
+              <span>COQUE</span
+              ><meter
+                id="hull"
+                aria-label="Intégrité de la coque"
+                min="0"
+                max="100"
+                value="100"
+              ></meter
+              ><b id="hull-value">100%</b>
+            </div>
+            <div>
+              <span>OXYGÈNE</span
+              ><meter
+                id="oxygen"
+                aria-label="Oxygène restant"
+                min="0"
+                max="100"
+                value="100"
+              ></meter
+              ><b id="oxygen-value">100%</b>
+            </div>
+            <div>
+              <span>CHARGE</span
+              ><meter
+                id="battery"
+                aria-label="Charge de la batterie"
+                min="0"
+                max="100"
+                value="100"
+              ></meter
+              ><b id="battery-value">100%</b>
+            </div>
+          </div>
+        </div>
+        <div class="target" id="target" hidden>
+          <span id="target-icon">◇</span><b id="target-label"></b>
+        </div>
+        <div class="radar" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" />
+            <circle cx="50" cy="50" r="32" />
+            <circle cx="50" cy="50" r="17" />
+            <path d="M50 4v92M4 50h92" />
+            <path id="radar-sweep" d="M50 50 50 4" />
+            <circle id="radar-dot" cx="50" cy="32" r="3" />
+            <circle cx="50" cy="50" r="3" fill="currentColor" /></svg
+          ><span>SONAR</span>
+        </div>
+        <div class="bottom-hud">
+          <div class="mission-line">
+            <span id="fragment-count">FRAGMENTS 0 / 3</span
+            ><progress
+              id="journey"
+              aria-label="Progression de la plongée"
+              value="0"
+              max="100"
+            ></progress
+            ><span id="distance">0 M</span>
+          </div>
+          <div class="tips">
+            <span
+              ><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd
+              ><kbd>→</kbd> PILOTER</span
+            ><span><kbd>ESPACE</kbd> BOOST</span
+            ><span><kbd>E</kbd> SONAR</span
+            ><span><kbd>ÉCHAP</kbd> PAUSE</span>
+          </div>
+        </div>
+        <div class="touch" id="touch">
+          <div class="pad" aria-label="Direction">
+            <button data-key="ArrowUp" aria-label="Monter">↑</button
+            ><button data-key="ArrowLeft" aria-label="Gauche">←</button>
+            <button data-key="ArrowDown" aria-label="Descendre">↓</button
+            ><button data-key="ArrowRight" aria-label="Droite">→</button>
+          </div>
+          <div class="touch-actions">
+            <button data-key="KeyE">SONAR</button
+            ><button data-key="Space">BOOST</button>
+          </div>
+        </div>
+        <div id="event" role="status"></div>
+        <div id="impact"></div>
+      </section>
+    </main>
+
+    <footer class="foot" id="foot">
+      <span>◈ <b>MANTA–07</b> / NAVIGATION HADAL</span
+      ><span id="render-mode">SIMULATION LOCALE</span
+      ><span>47° 12′ S <b>•</b> 163° 08′ E</span>
+    </footer>
+
+    <dialog id="overlay" aria-labelledby="dialog-title">
+      <p class="eyebrow" id="dialog-tag"></p>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div class="actions">
+        <button class="primary" id="dialog-main"></button
+        ><button class="secondary" id="dialog-alt"></button>
+      </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
